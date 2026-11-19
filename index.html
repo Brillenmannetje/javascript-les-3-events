@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <!-- Zorgt dat Nederlandse letters netjes werken. -->
+    <meta charset="UTF-8">
+
+    <!-- Maakt de website prettig leesbaar op een telefoon. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Naam die bovenaan in het browsertabblad verschijnt. -->
+    <title>Escape uit Aventus</title>
+
+    <!-- CSS bepaalt hoe de game eruitziet. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript geeft de game gedrag. Met defer wachten we tot de HTML is ingelezen. -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="intro">
+            <p class="leslabel">JAVASCRIPT · LES 3</p>
+            <h1>Escape uit Aventus</h1>
+            <p>Je zit opgesloten in een verlaten school. Kun jij ontsnappen?</p>
+        </header>
+
+        <!-- DEEL 1: SPELER MAKEN (UIT LES 2) -->
+        <section class="kaart" aria-labelledby="titel-personage">
+            <h2 id="titel-personage">Maak je personage</h2>
+
+            <!-- Dit formulier krijgt een id, zodat JavaScript het kan vinden. -->
+            <form id="spelerFormulier">
+                <label for="playername">Je naam</label>
+                <!-- Bij iedere letter ontstaat een input-event. -->
+                <input type="text" id="playername" required maxlength="30"
+                       placeholder="Bijvoorbeeld: Alex" autocomplete="off">
+                <p class="hint" id="naamPreview" aria-live="polite">Typ je naam...</p>
+
+                <label for="personage">Kies je personage</label>
+                <select id="personage" required>
+                    <option value="">Maak een keuze</option>
+                    <option value="Hacker">Hacker</option>
+                    <option value="Detective">Detective</option>
+                    <option value="Docent">Docent</option>
+                </select>
+
+                <div class="twee-kolommen">
+                    <div>
+                        <label for="score">Startscore</label>
+                        <input type="number" id="score" value="0" min="0" step="1" required>
+                    </div>
+                    <div>
+                        <label for="levens">Aantal levens</label>
+                        <input type="number" id="levens" value="3" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <!-- Verzendt het formulier: dat heet een submit-event. -->
+                <button type="submit" class="knop knop-breed">Start de game</button>
+            </form>
+        </section>
+
+        <!-- DEEL 2: SPELERGEGEVENS TONEN (UIT LES 2) -->
+        <section class="kaart" aria-labelledby="titel-spelergegevens">
+            <h2 id="titel-spelergegevens">Jouw spelergegevens</h2>
+            <!-- JavaScript verandert straks de tekst van deze paragraaf. -->
+            <p id="spelerinfo" class="informatie" aria-live="polite">
+                Start eerst de game.
+            </p>
+            <div class="knoppen">
+                <!-- type=button voorkomt dat deze knop een formulier verzendt. -->
+                <button type="button" id="scoreKnop" class="knop" disabled>+10 punten</button>
+                <button type="button" id="levenKnop" class="knop secundair" disabled>-1 leven</button>
+            </div>
+        </section>
+
+        <!-- DEEL 3: NIEUWE INTERACTIES VOOR LES 3 -->
+        <section class="kaart" aria-labelledby="titel-avontuur">
+            <h2 id="titel-avontuur">Het avontuur</h2>
+            <!-- Alle drie de knoppen laten deze verhaaltekst veranderen. -->
+            <p id="verhaal" class="verhaal" aria-live="polite">
+                Start de game om aan je avontuur te beginnen.
+            </p>
+
+            <div class="knoppen">
+                <!-- Met iedere klik gebeurt een click-event. -->
+                <button type="button" id="kijkKnop" class="knop" disabled>Kijk rond</button>
+                <button type="button" id="pakKnop" class="knop" disabled>Pak sleutel</button>
+                <button type="button" id="deurKnop" class="knop" disabled>Open deur</button>
+            </div>
+        </section>
+
+        <footer class="voettekst">Open F12 → Console om de berichten van console.log() te bekijken.</footer>
+    </main>
+</body>
+</html>

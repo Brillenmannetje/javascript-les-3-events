@@ -1,0 +1,46 @@
+LES 3 - JAVASCRIPT EVENTS | ESCAPE UIT AVENTUS
+================================================
+
+IN DEZE MAP
+- index.html : de webpagina (formulier, knoppen en verhaaltekst)
+- style.css  : de vormgeving van de pagina
+- script.js  : de JavaScript met veel uitleg in commentaar
+
+ZO OPEN JE DE GAME
+1. Open deze map in Visual Studio Code.
+2. Open index.html in de browser (of via Live Server).
+3. Druk op F12 en kies de Console om de berichten te zien.
+4. Typ een naam. Kijk hoe de tekst direct verandert (input).
+5. Kies een personage en klik op 'Start de game' (submit).
+6. Klik op 'Kijk rond', 'Pak sleutel' en 'Open deur' (click).
+7. Test: open de deur ook een keer ZONDER eerst de sleutel te pakken.
+8. Test: klik twee keer op 'Pak sleutel'. Je hoort maar 1 keer punten te krijgen.
+
+DE KERN VAN DE LES
+Een event is iets wat er gebeurt (bijvoorbeeld klikken).
+Een event listener luistert of iets gebeurt.
+Een functie bepaalt wat er daarna uitgevoerd wordt.
+
+VOORBEELD
+HTML: <button id="kijkKnop">Kijk rond</button>
+JS:   document.querySelector("#kijkKnop")
+          .addEventListener("click", kijkRond);
+
+LET OP
+- In HTML staat id="playername"; de JavaScript-variabele heet playername.
+- In deze opdracht gebruik je het event-object (event.type, event.target.value).
+- De listeners staan onderaan script.js en worden maar 1 keer aangemaakt.
+- Een gewone JavaScript-variabele bewaart niets na het opnieuw laden van de pagina.
+- De hele map is een VOORBEELDPROJECT. Je kunt dezelfde code ook stap voor stap
+  toevoegen aan de repository die je voor de lesmodule al gebruikt.
+
+GIT (ALLEEN IN JE EIGEN GEKLOONDE REPOSITORY)
+git add .
+git commit -m "Les 3: events toegevoegd"
+git push
+
+INLEVEREN VOLGENS DE LESOPDRACHT
+- AI prompt log
+- Link naar commit
+- Screenshot van werkende website
+- Foto van papieren exit ticket

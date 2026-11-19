@@ -1,0 +1,82 @@
+/* Deze CSS maakt de game overzichtelijk. Je hoeft dit voor de event-les niet te kennen. */
+* { box-sizing: border-box; }
+
+/* De achtergrond en het standaardlettertype van de pagina. */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+    color: #193047;
+    background: #eaf1f8;
+}
+
+/* Zorgt dat alles gecentreerd blijft en niet te breed wordt. */
+.container { max-width: 840px; margin: 0 auto; padding: 35px 20px 50px; }
+.intro { text-align: center; margin-bottom: 30px; }
+.intro h1 { margin: 10px 0; font-size: clamp(30px, 6vw, 44px); color: #173a60; }
+.leslabel { color: #096783; font-size: 13px; font-weight: bold; letter-spacing: 2px; }
+
+/* Iedere kaart is een apart wit vlak met ruimte om de inhoud. */
+.kaart {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #dce8f1;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(24, 55, 82, 0.08);
+}
+.kaart h2 { margin-top: 0; font-size: 23px; color: #163957; }
+
+/* Formuliervelden netjes onder elkaar. */
+form { display: flex; flex-direction: column; gap: 10px; }
+label { display: block; margin-top: 6px; font-weight: bold; }
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9db1c1;
+    border-radius: 8px;
+    background: #fff;
+    color: #193047;
+    font-size: 16px;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 3px solid #19a4cb;
+    outline-offset: 2px;
+}
+.twee-kolommen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hint { margin: 0 0 6px; color: #526979; font-size: 14px; }
+
+/* De knoppen staan naast elkaar, tenzij het scherm te smal is. */
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.knop {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    background: #1767a0;
+    cursor: pointer;
+}
+.knop-breed { margin-top: 10px; width: 100%; }
+.knop:hover:not(:disabled) { background: #11527e; }
+.secundair { background: #516a7d; }
+.secundair:hover:not(:disabled) { background: #3e5668; }
+.knop:disabled { background: #a6b5c1; cursor: not-allowed; }
+
+/* De spelergegevens en verhaaltekst krijgen een gekleurd vlak. */
+.informatie, .verhaal {
+    padding: 16px;
+    border-radius: 10px;
+    background: #eff6fb;
+    overflow-wrap: anywhere;
+}
+.verhaal { border-left: 5px solid #20a2bf; }
+.voettekst { text-align: center; font-size: 13px; color: #506b7d; }
+
+@media (max-width: 560px) {
+    .twee-kolommen { grid-template-columns: 1fr; }
+    .knop { flex: 1 1 100%; }
+    .kaart { padding: 20px; }
+}
