@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 4 · Escape uit Aventus</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- defer: eerst de HTML inlezen, daarna de JavaScript uitvoeren. -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="overslaan" href="#avontuur">Naar het avontuur</a>
+    <main class="container">
+        <header class="intro">
+            <a href="../index.html" class="teruglink">← Naar het voorbeeld van les 3</a>
+            <p class="leslabel">JAVASCRIPT · LES 4 · KEUZES EN GAME-LOGICA</p>
+            <h1>Escape uit Aventus</h1>
+            <p>Een sleutel is pas het begin. Onderzoek drie ruimtes, gebruik aanwijzingen
+                en herstel de nooduitgang voordat je energie op is.</p>
+        </header>
+
+        <div class="spelindeling">
+            <aside>
+                <section class="kaart" aria-labelledby="titel-personage">
+                    <p class="staplabel">01 / VOORBEREIDEN</p>
+                    <h2 id="titel-personage">Jouw personage</h2>
+                    <!-- Dit is hetzelfde submit-event als in les 3. -->
+                    <form id="spelerFormulier">
+                        <label for="playername">Je naam</label>
+                        <input id="playername" type="text" required maxlength="30"
+                            placeholder="Bijvoorbeeld: Alex" autocomplete="off">
+                        <p id="naamPreview" class="hint" aria-live="polite">Typ je naam...</p>
+
+                        <label for="personage">Personage en skill</label>
+                        <select id="personage" required aria-describedby="skillUitleg">
+                            <option value="">Maak een keuze</option>
+                            <option value="Hacker">Hacker · minder energieverlies</option>
+                            <option value="Detective">Detective · extra aanwijzing</option>
+                            <option value="Docent">Docent · extra startenergie</option>
+                        </select>
+                        <p id="skillUitleg" class="hint">Hacker: een foute code kost 1 energie in plaats van 2.
+                            Detective: ontdekt de volledige code in het klaslokaal.
+                            Docent: krijgt 2 extra energie bij de start.</p>
+
+                        <div class="twee-kolommen">
+                            <div>
+                                <label for="score">Startscore</label>
+                                <input id="score" type="number" value="0" min="0" max="1000" step="1" required>
+                            </div>
+                            <div>
+                                <label for="levens">Startenergie</label>
+                                <input id="levens" type="number" value="6" min="1" max="20" step="1" required>
+                            </div>
+                        </div>
+                        <p class="hint">In de code heet energie nog <code>levens</code>, net als in les 3.</p>
+                        <button type="submit" class="knop">Start nieuw avontuur</button>
+                        <p class="hint">Opnieuw starten begint een nieuw spel met de ingevulde waarden.</p>
+                    </form>
+                </section>
+
+                <section class="kaart statuskaart" aria-labelledby="titel-status">
+                    <h2 id="titel-status">Jouw voortgang</h2>
+                    <p id="spelerinfo" aria-live="polite">Start eerst de game.</p>
+                    <h3>Actieve skill</h3>
+                    <p id="skillInfo">Kies een personage en start het avontuur.</p>
+                    <h3>Inventaris</h3>
+                    <p id="inventaris" aria-live="polite">Nog geen voorwerpen.</p>
+                </section>
+            </aside>
+
+            <div>
+                <section id="avontuur" class="kaart avontuur" aria-labelledby="kamerNaam">
+                    <p class="staplabel">02 / ONDERZOEKEN EN BESLISSEN</p>
+                    <h2 id="kamerNaam">Het avontuur</h2>
+                    <p class="route">Klaslokaal ↔ Gang ↔ Techniekruimte</p>
+                    <p id="verhaal" class="verhaal" aria-live="polite" aria-atomic="true">
+                        Start de game. Kijk daarna goed rond voordat je een voorwerp probeert te pakken.
+                    </p>
+                    <p id="resultaat" class="resultaat" role="status"></p>
+
+                    <!-- Eén fieldset kan alle spelknoppen tegelijk uitschakelen.
+                         De functies controleren óók zelf of je nog mag spelen. -->
+                    <fieldset id="spelBediening" disabled>
+                        <legend>Wat wil je doen?</legend>
+                        <div class="acties">
+                            <button id="kijkKnop" type="button" class="knop">Kijk rond</button>
+                            <button id="pakKnop" type="button" class="knop">Pak voorwerp</button>
+                            <button id="deurKnop" type="button" class="knop">Open deur</button>
+                            <button id="terugKnop" type="button" class="knop secundair">Ga terug</button>
+                            <button id="combineerKnop" type="button" class="knop secundair">Combineer voorwerpen</button>
+                            <button id="ontsnapKnop" type="button" class="knop ontsnap">Probeer te ontsnappen</button>
+                        </div>
+
+                        <div id="codePaneel" class="codepaneel" hidden>
+                            <form id="codeFormulier">
+                                <label for="code">Codeslot naar de techniekruimte</label>
+                                <!-- Een code is tekst: er wordt niet mee gerekend.
+                                     Geen required: ook een lege poging wordt in JS uitgelegd. -->
+                                <div class="code-invoer">
+                                    <input id="code" type="text" inputmode="numeric" maxlength="12"
+                                        autocomplete="off" placeholder="Vier cijfers" aria-describedby="codeHint">
+                                    <button id="codeKnop" type="submit" class="knop">Controleer code</button>
+                                </div>
+                                <p id="codeHint" class="hint">Onderzoek eerst de aanwijzingen. Een foute code kost energie.</p>
+                            </form>
+                        </div>
+                    </fieldset>
+                    <button id="herstartKnop" type="button" class="tekstknop">Reset spel en personage</button>
+                </section>
+
+                <section class="kaart uitleg" aria-labelledby="titel-leren">
+                    <p class="staplabel">03 / BEGRIJPEN EN TESTEN</p>
+                    <h2 id="titel-leren">Waarom lukt een actie wel of niet?</h2>
+                    <p>Een klik start een functie. Een <code>if</code> controleert vervolgens
+                        of de actie mag slagen. De waarden van je variabelen bepalen het antwoord.</p>
+                    <pre><code>if (heeftSleutel === true) {
+    // De sleutel is aanwezig: open de deur.
+} else {
+    // Er is geen sleutel: de deur blijft dicht.
+}</code></pre>
+                    <details>
+                        <summary>Zo onderzoek je een voorwaarde</summary>
+                        <ol>
+                            <li>Open met F12 de <strong>Console</strong> in je browser.</li>
+                            <li>Voorspel wat er gebeurt als je zonder sleutel de deur opent.</li>
+                            <li>Probeer het en lees het bericht op de pagina én in de console.</li>
+                            <li>Zoek en pak de sleutel. Probeer dezelfde actie opnieuw.</li>
+                            <li>Leg uit welke variabele veranderde en waarom de uitkomst nu anders is.</li>
+                        </ol>
+                    </details>
+                    <p>De volledige uitleg, opdracht en teststappen staan bij deze les op GitHub:</p>
+                    <nav class="leslinks" aria-label="Lesmateriaal">
+                        <a href="https://github.com/Brillenmannetje/javascript-les-3-events/tree/main/les-4#readme">Uitleg en opdracht</a>
+                        <a href="https://github.com/Brillenmannetje/javascript-les-3-events/blob/main/les-4/TESTPLAN.md">Testplan</a>
+                        <a href="https://github.com/Brillenmannetje/javascript-les-3-events/blob/main/les-4/AI-PROMPT-LOG.md">AI prompt log</a>
+                    </nav>
+                    <p class="hint">Je vindt deze documenten ook in de lesmap in VS Code.</p>
+                </section>
+            </div>
+        </div>
+        <footer>Je voortgang staat in variabelen. Bij opnieuw laden begint het spel opnieuw.</footer>
+    </main>
+</body>
+</html>
